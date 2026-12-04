@@ -381,7 +381,22 @@ th,td{
 
 <!-- VILLA OWNER DASHBOARD -->
 
-<div id="dashboard" class="card">
+<div id="dashboard" class="card" style="position:relative;">
+
+<div id="welcomeUser"
+     style="
+     position:absolute;
+     top:20px;
+     right:20px;
+     background:#2e7d32;
+     color:white;
+     padding:12px 20px;
+     border-radius:10px;
+     text-align:center;
+     font-weight:bold;
+     box-shadow:0 2px 8px rgba(0,0,0,0.3);
+     ">
+</div>
    
 
     <h2>Villa Area Details</h2>
@@ -762,6 +777,10 @@ function adminLogout(){
 function logout(){
 
     document.getElementById(
+    "welcomeUser"
+).innerHTML = "";
+    
+    document.getElementById(
         "dashboard"
     ).style.display = "none";
 
@@ -804,69 +823,69 @@ Number(
 
 const villaData = {
 
-1:{mobile:"9840268420",carpet:1214,plinth:1573,saleable:1739,plot:1073,uds:441,total:1514},
+1:{owner:"RAJAM",mobile:"8754486450",carpet:1214,plinth:1573,saleable:1739,plot:1073,uds:441,total:1514},
 
-2:{mobile:"7418217465",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
+2:{owner:"ARUN KUMAR",mobile:"9418217465",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
 
-3:{mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
+3:{owner:"VISWANATHAN",mobile:"8122935653",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
 
-4:{mobile:"",carpet:1214,plinth:1573,saleable:1739,plot:871,uds:358,total:1229},
+4:{owner:"SATHISHKUMAR RAGU",mobile:"6382545910",carpet:1214,plinth:1573,saleable:1739,plot:871,uds:358,total:1229},
 
-5:{mobile:"9840978911",carpet:1214,plinth:1593,saleable:1739,plot:872,uds:359,total:1231},
+5:{owner:"NAGALAKSHMI",mobile:"9840978911",carpet:1214,plinth:1593,saleable:1739,plot:872,uds:359,total:1231},
 
-6:{mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:857,uds:352,total:1209},
+6:{owner:"AJITH KUMAR",mobile:"8870463403",carpet:1214,plinth:1549,saleable:1712,plot:857,uds:352,total:1209},
 
-7:{mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:857,uds:352,total:1209},
+7:{owner:"PANDI",mobile:"8807115882",carpet:1214,plinth:1549,saleable:1712,plot:857,uds:352,total:1209},
 
-8:{mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:857,uds:352,total:1209},
+8:{owner:"SHANMUGAVEL ARUNACHALAM",mobile:"7303550130",carpet:1214,plinth:1549,saleable:1712,plot:857,uds:352,total:1209},
 
-9:{mobile:"",carpet:1214,plinth:1573,saleable:1739,plot:1154,uds:475,total:1629},
+9:{owner:"BASKARAN",mobile:"9840426775",carpet:1214,plinth:1573,saleable:1739,plot:1154,uds:475,total:1629},
 
-10:{mobile:"",carpet:1194,plinth:1555,saleable:1719,plot:1175,uds:483,total:1658},
+10:{owner:"LALITHA PRABHA",mobile:"7708880663",carpet:1194,plinth:1555,saleable:1719,plot:1175,uds:483,total:1658},
 
-11:{mobile:"9444424570",carpet:1194,plinth:1531,saleable:1692,plot:845,uds:347,total:1192},
+11:{owner:"MONISHA",mobile:"9444424570",carpet:1194,plinth:1531,saleable:1692,plot:845,uds:347,total:1192},
 
-12:{mobile:"",carpet:1194,plinth:1531,saleable:1692,plot:845,uds:347,total:1192},
+12:{owner:"DHIVYA",mobile:"9952288099",carpet:1194,plinth:1531,saleable:1692,plot:845,uds:347,total:1192},
 
-13:{mobile:"",carpet:1194,plinth:1555,saleable:1719,plot:861,uds:354,total:1215},
+13:{owner:"DENESH KUMAR",mobile:"8056605838",carpet:1194,plinth:1555,saleable:1719,plot:861,uds:354,total:1215},
 
-14:{mobile:"",carpet:1194,plinth:1555,saleable:1719,plot:861,uds:354,total:1215},
+14:{owner:"MOHANARANGAN",mobile:"8973317823",carpet:1194,plinth:1555,saleable:1719,plot:861,uds:354,total:1215},
 
-15:{mobile:"",carpet:1194,plinth:1531,saleable:1692,plot:845,uds:347,total:1192},
+15:{owner:"ANJANADEVI",mobile:"9597384227",carpet:1194,plinth:1531,saleable:1692,plot:845,uds:347,total:1192},
 
-16:{mobile:"9445323523",carpet:1194,plinth:1555,saleable:1719,plot:861,uds:354,total:1215},
+16:{owner:"MOHANARANGAN",mobile:"8056271180",carpet:1194,plinth:1555,saleable:1719,plot:861,uds:354,total:1215},
 
-17:{mobile:"",carpet:1214,plinth:1573,saleable:1739,plot:870,uds:358,total:1228},
+17:{owner:"LAURA",mobile:"9787596251",carpet:1214,plinth:1573,saleable:1739,plot:870,uds:358,total:1228},
 
-18:{mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
+18:{owner:"RUKMANI",mobile:"9677214361",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
 
-19:{mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
+19:{owner:"",mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
 
-20:{mobile:"",carpet:1214,plinth:1573,saleable:1739,plot:870,uds:358,total:1228},
+20:{owner:"RAVIKUMAR CHINNADURAI",mobile:"7358503303",carpet:1214,plinth:1573,saleable:1739,plot:870,uds:358,total:1228},
 
-21:{mobile:"",carpet:1214,plinth:1573,saleable:1739,plot:870,uds:358,total:1228},
+21:{owner:"JYOTHI",mobile:"9953658665",carpet:1214,plinth:1573,saleable:1739,plot:870,uds:358,total:1228},
 
-22:{mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
+22:{owner:"",mobile:"",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
 
-23:{mobile:"",carpet:1214,plinth:1573,saleable:1739,plot:1324,uds:544,total:1868},
+23:{owner:"ANAND",mobile:"9962002040",carpet:1214,plinth:1573,saleable:1739,plot:1324,uds:544,total:1868},
 
-24:{mobile:"",carpet:1194,plinth:1555,saleable:1719,plot:1826,uds:751,total:2577},
+24:{owner:"",mobile:"",carpet:1194,plinth:1555,saleable:1719,plot:1826,uds:751,total:2577},
 
-25:{mobile:"",carpet:1194,plinth:1531,saleable:1692,plot:1158,uds:476,total:1634},
+25:{owner:"GOKUL",mobile:"9940506770",carpet:1194,plinth:1531,saleable:1692,plot:1158,uds:476,total:1634},
 
-26:{mobile:"",carpet:1194,plinth:1531,saleable:1692,plot:1142,uds:470,total:1612},
+26:{owner:"RUBINI",mobile:"9884038906",carpet:1194,plinth:1531,saleable:1692,plot:1142,uds:470,total:1612},
 
-27:{mobile:"",carpet:1194,plinth:1531,saleable:1692,plot:1127,uds:463,total:1590},
+27:{owner:"GOWRI SHANKAR",mobile:"8028505579",carpet:1194,plinth:1531,saleable:1692,plot:1127,uds:463,total:1590},
 
-28:{mobile:"",carpet:1194,plinth:1555,saleable:1719,plot:1136,uds:467,total:1603},
+28:{owner:"",mobile:"",carpet:1194,plinth:1555,saleable:1719,plot:1136,uds:467,total:1603},
 
-29:{mobile:"",carpet:1194,plinth:1555,saleable:1719,plot:1122,uds:461,total:1583},
+29:{owner:"YUSUF SHADIK MAIDEEN",mobile:"9791399868",carpet:1194,plinth:1555,saleable:1719,plot:1122,uds:461,total:1583},
 
-30:{mobile:"",carpet:1194,plinth:1531,saleable:1692,plot:1085,uds:446,total:1531},
+30:{owner:"SHUNMUGAM",mobile:"9444181628",carpet:1194,plinth:1531,saleable:1692,plot:1085,uds:446,total:1531},
 
-31:{mobile:"",carpet:1194,plinth:1531,saleable:1692,plot:1072,uds:441,total:1513},
+31:{owner:"SUGANYA",mobile:"9176663770",carpet:1194,plinth:1531,saleable:1692,plot:1072,uds:441,total:1513},
 
-32:{mobile:"",carpet:1214,plinth:1555,saleable:1719,plot:1077,uds:443,total:1520}
+32:{owner:"LEONI MACKINE",mobile:"9176968625",carpet:1214,plinth:1555,saleable:1719,plot:1077,uds:443,total:1520}
 
 };
 
@@ -1224,6 +1243,12 @@ document.getElementById(
     "buaCost"
 ).innerHTML =
 "₹ " + buaCost;
+
+    document.getElementById(
+    "welcomeUser"
+).innerHTML =
+"👋 Welcome<br>" +
+villa.owner;
 
     document.getElementById(
         "loginDiv"
