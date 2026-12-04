@@ -43,8 +43,8 @@ h2{
 input[type=text],
 input[type=password],
 input[type=number]{
-    width:120px;
-    padding:5px;
+    width:100%;
+    padding:10px;
     margin-top:5px;
     margin-bottom:10px;
     box-sizing:border-box;
@@ -239,15 +239,12 @@ th,td{
         <input
             type="text"
             id="villaNo"
-            placeholder="Villa Number"
-            style="width:250px;">
-        </br>
+            placeholder="Villa Number">
 
         <input
             type="text"
             id="mobileNo"
-            placeholder="Mobile Number"
-            style="width:250px;">
+            placeholder="Mobile Number">
 
     </div>
 
@@ -278,162 +275,26 @@ th,td{
 
     <h2>Admin Dashboard</h2>
 
-<div style="display:flex;gap:20px;align-items:flex-start;">
+    <label>Total UDS Villa Expense</label>
 
-    <!-- Expense Master Table -->
- <div style="width:70%;">
+    <input
+        type="number"
+        id="totalBaseUdsInput"
+        value="26000">
 
-<h3>Expense Master</h3>
+    <label>Total Common Expense</label>
 
-<table id="expenseTable">
+    <input
+        type="number"
+        id="totalBaseInput"
+        value="138534">
 
-    <tr>
-        <th>Expense Category</th>
-        <th>Monthly Cost (₹)</th>
-    </tr>
+        <label>Total BUA Expense</label>
 
-    <tr>
-        <td>Security - 1</td>
-        <td><input type="number" class="expense common" value="15000"></td>
-    </tr>
-
-    <tr>
-        <td>Security - 2</td>
-        <td><input type="number" class="expense common" value="15000"></td>
-    </tr>
-
-    <tr>
-        <td>Housekeeping - 1</td>
-        <td><input type="number" class="expense housekeeping" value="13000"></td>
-    </tr>
-
-    <tr>
-        <td>Housekeeping - 2</td>
-        <td><input type="number" class="expense housekeeping" value="13000"></td>
-    </tr>
-
-    <tr>
-        <td>Housekeeping - 3</td>
-        <td><input type="number" class="expense housekeeping" value="13000"></td>
-    </tr>
-
-    <tr>
-        <td>Gardener</td>
-        <td><input type="number" class="expense common" value="15000"></td>
-    </tr>
-
-    <tr>
-        <td>STP Operator</td>
-        <td><input type="number" class="expense common" value="15000"></td>
-    </tr>
-
-    <tr>
-        <td>Manager</td>
-        <td><input type="number" class="expense common" value="22000"></td>
-    </tr>
-
-    <tr>
-        <td>Clubhouse EB</td>
-        <td><input type="number" class="expense common" value="14697"></td>
-    </tr>
-
-    <tr>
-        <td>Street Light EB</td>
-        <td><input type="number" class="expense common" value="3169"></td>
-    </tr>
-
-    <tr>
-        <td>Airtel Wi-Fi</td>
-        <td><input type="number" class="expense common" value="1200"></td>
-    </tr>
-
-    <tr>
-        <td>Waste Management</td>
-        <td><input type="number" class="expense common" value="8000"></td>
-    </tr>
-
-    <tr>
-        <td>Cleaning Materials</td>
-        <td><input type="number" class="expense common" value="4000"></td>
-    </tr>
-
-    <tr>
-        <td>Insurance</td>
-        <td><input type="number" class="expense common" value="0"></td>
-    </tr>
-
-    <tr>
-        <td>Administrative Costs</td>
-        <td><input type="number" class="expense common" value="0"></td>
-    </tr>
-
-    <tr>
-        <td>Festivals & Events</td>
-        <td><input type="number" class="expense common" value="0"></td>
-    </tr>
-
-    <tr style="background:#f5f5f5;font-weight:bold;">
-        <td>Total Monthly Cost</td>
-        <td id="totalMonthlyCost">152066</td>
-    </tr>
-
-</table>
-
-</div>
-
-    <!-- Summary Table -->
-    <div style="width:30%;">
-
-        <h3>Expense Summary</h3>
-
-        <table style="width:100%;">
-            <tr>
-                <th>Type</th>
-                <th>Amount</th>
-            </tr>
-
-            <tr>
-                <td>Total UDS Expense</td>
-                <td>
-                    <input type="number"
-                           id="totalBaseUdsInput"
-                           readonly
-                           style="width:90px;">
-                </td>
-            </tr>
-
-            <tr>
-                <td>Total Common Expense</td>
-                <td>
-                    <input type="number"
-                           id="totalBaseInput"
-                           readonly
-                           style="width:90px;">
-                </td>
-            </tr>
-
-            <tr>
-                <td><b>Total BUA Expense</b></td>
-                <td>
-                    <input type="number"
-                           id="totalBuaInput"
-                           readonly
-                           style="width:90px;font-weight:bold;">
-                </td>
-            </tr>
-        </table>
-      
-        
-
-        <br>
-
-        <button onclick="saveAdminValues()">
-            Save Settings
-        </button>
-
-    </div>
-
-</div>
+<input
+    type="number"
+    id="totalBuaInput"
+    readonly>
 
     <button onclick="saveAdminValues()">
         Save Settings
@@ -1148,30 +1009,8 @@ function saveMobile(villaNo){
     );
 
 }
-function calculateExpenses(){
 
-    let udsTotal = 0;
-    let commonTotal = 0;
-
-    document.querySelectorAll(".housekeeping").forEach(item => {
-        udsTotal += Number(item.value) || 0;
-    });
-
-    document.querySelectorAll(".common").forEach(item => {
-        commonTotal += Number(item.value) || 0;
-    });
-
-    let buaTotal = udsTotal + commonTotal;
-
-    document.getElementById("totalBaseUdsInput").value = udsTotal;
-
-    document.getElementById("totalBaseInput").value = commonTotal;
-
-    document.getElementById("totalBuaInput").value = buaTotal;
-
-    document.getElementById("totalMonthlyCost").innerHTML =
-        buaTotal.toLocaleString();
-}function saveAdminValues(){
+function saveAdminValues(){
 
     TOTAL_BASE_UDS = Number(
         document.getElementById(
@@ -1185,7 +1024,10 @@ function calculateExpenses(){
         ).value
     );
 
-  calculateExpenses();
+    document.getElementById(
+        "totalBuaInput"
+    ).value =
+    TOTAL_BASE_UDS + TOTAL_BASE;
 
     localStorage.setItem(
         "TOTAL_BASE_UDS",
@@ -2033,13 +1875,6 @@ function showPayments(){
     ).innerHTML = html;
 
 }
-    document.addEventListener("input", function(e){
-
-    if(e.target.classList.contains("expense")){
-        calculateExpenses();
-    }
-
-});
 
 </script>
 
