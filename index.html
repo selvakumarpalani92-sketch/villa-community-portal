@@ -40,7 +40,6 @@ h2{
     text-align:center;
 }
 
-
 input[type=text],
 input[type=password],
 input[type=number]{
@@ -276,139 +275,31 @@ th,td{
 
     <h2>Admin Dashboard</h2>
 
- <div style="display:flex;gap:20px;align-items:flex-start;">
+    <label>Total UDS Villa Expense</label>
 
-    <!-- Expense Summary -->
-    <div style="width:350px;">
+    <input
+        type="number"
+        id="totalBaseUdsInput"
+        value="26000">
 
-        <h3>Expense Summary</h3>
+    <label>Total Common Expense</label>
 
-        <table>
-            <tr>
-                <th>Type</th>
-                <th>Amount</th>
-            </tr>
+    <input
+        type="number"
+        id="totalBaseInput"
+        value="138534">
 
-            <tr>
-                <td>Total UDS Villa Expense</td>
-                <td>
-                    <input type="number"
-                           id="totalBaseUdsInput"
-                           readonly
-                           style="width:100px;">
-                </td>
-            </tr>
+        <label>Total BUA Expense</label>
 
-            <tr>
-                <td>Total Common Expense</td>
-                <td>
-                    <input type="number"
-                           id="totalBaseInput"
-                           readonly
-                           style="width:100px;">
-                </td>
-            </tr>
+<input
+    type="number"
+    id="totalBuaInput"
+    readonly>
 
-            <tr>
-                <td><b>Total BUA Expense</b></td>
-                <td>
-                    <input type="number"
-                           id="totalBuaInput"
-                           readonly
-                           style="width:100px;font-weight:bold;">
-                </td>
-            </tr>
-       </table>
-</div>
-     </div>
-    </div>
-</div>
+    <button onclick="saveAdminValues()">
+        Save Settings
+    </button>
 
-    <!-- Expense Master Starts Here -->
-    <div style="flex:1;">
-        <h3>Expense Master</h3>
-
-        <table id="expenseTable">
-
-<h3>Expense Master</h3>
-
-<table id="expenseTable">
-    <tr>
-        <th>Expense Category</th>
-        <th>Monthly Cost</th>
-    </tr>
-
-    <tr>
-        <td>Security - 1</td>
-        <td><input type="number" class="expense common" value="15000"></td>
-    </tr>
-
-    <tr>
-        <td>Security - 2</td>
-        <td><input type="number" class="expense common" value="15000"></td>
-    </tr>
-
-    <tr>
-        <td>Housekeeping - 1</td>
-        <td><input type="number" class="expense housekeeping" value="13000"></td>
-    </tr>
-
-    <tr>
-        <td>Housekeeping - 2</td>
-        <td><input type="number" class="expense housekeeping" value="13000"></td>
-    </tr>
-
-    <tr>
-        <td>Housekeeping - 3</td>
-        <td><input type="number" class="expense housekeeping" value="13000"></td>
-    </tr>
-
-    <tr>
-        <td>Gardener</td>
-        <td><input type="number" class="expense common" value="15000"></td>
-    </tr>
-
-    <tr>
-        <td>STP Operator</td>
-        <td><input type="number" class="expense common" value="15000"></td>
-    </tr>
-
-    <tr>
-        <td>Manager</td>
-        <td><input type="number" class="expense common" value="22000"></td>
-    </tr>
-
-    <tr>
-        <td>Clubhouse EB</td>
-        <td><input type="number" class="expense common" value="14697"></td>
-    </tr>
-
-    <tr>
-        <td>Street Light EB</td>
-        <td><input type="number" class="expense common" value="3169"></td>
-    </tr>
-
-    <tr>
-        <td>Airtel WiFi</td>
-        <td><input type="number" class="expense common" value="1200"></td>
-    </tr>
-
-    <tr>
-        <td>Waste Management</td>
-        <td><input type="number" class="expense common" value="8000"></td>
-    </tr>
-
-    <tr>
-        <td>Cleaning Materials</td>
-        <td><input type="number" class="expense common" value="4000"></td>
-    </tr>
-</table>
-
-<br>
-
-<button onclick="saveAdminValues()">
-    Save Settings
-</button>
     <button
     onclick="adminLogout()"
     class="topRightLogout">
@@ -489,22 +380,7 @@ th,td{
 
 <!-- VILLA OWNER DASHBOARD -->
 
-<div id="dashboard" class="card" style="position:relative;">
-
-<div id="welcomeUser"
-     style="
-     position:absolute;
-     top:20px;
-     right:20px;
-     background:#2e7d32;
-     color:white;
-     padding:12px 20px;
-     border-radius:10px;
-     text-align:center;
-     font-weight:bold;
-     box-shadow:0 2px 8px rgba(0,0,0,0.3);
-     ">
-</div>
+<div id="dashboard" class="card">
    
 
     <h2>Villa Area Details</h2>
@@ -842,7 +718,10 @@ function adminLogin(){
 
        loadVillaOwners();
 
-calculateExpenses();
+document.getElementById(
+    "totalBuaInput"
+).value =
+TOTAL_BASE_UDS + TOTAL_BASE;
 
     }
     else{
@@ -881,10 +760,6 @@ function adminLogout(){
 
 function logout(){
 
-    document.getElementById(
-    "welcomeUser"
-).innerHTML = "";
-    
     document.getElementById(
         "dashboard"
     ).style.display = "none";
@@ -960,7 +835,7 @@ const villaData = {
 
 16:{owner:"MOHANARANGAN",mobile:"8056271180",carpet:1194,plinth:1555,saleable:1719,plot:861,uds:354,total:1215},
 
-17:{owner:"LAURA",mobile:"9787596251",carpet:1214,plinth:1573,saleable:1739,plot:870,uds:358,total:1228},
+17:{owner:"",mobile:"",carpet:1214,plinth:1573,saleable:1739,plot:870,uds:358,total:1228},
 
 18:{owner:"RUKMANI",mobile:"9677214361",carpet:1214,plinth:1549,saleable:1712,plot:856,uds:352,total:1208},
 
@@ -1133,29 +1008,6 @@ function saveMobile(villaNo){
         "Mobile Saved Successfully"
     );
 
-}
-    function calculateExpenses(){
-
-    let udsTotal = 0;
-    let commonTotal = 0;
-
-    document.querySelectorAll(".housekeeping").forEach(item => {
-        udsTotal += Number(item.value) || 0;
-    });
-
-    document.querySelectorAll(".common").forEach(item => {
-        commonTotal += Number(item.value) || 0;
-    });
-
-    document.getElementById("totalBaseUdsInput").value = udsTotal;
-
-    document.getElementById("totalBaseInput").value = commonTotal;
-
-    document.getElementById("totalBuaInput").value =
-        udsTotal + commonTotal;
-
-    TOTAL_BASE_UDS = udsTotal;
-    TOTAL_BASE = commonTotal;
 }
 
 function saveAdminValues(){
@@ -1371,12 +1223,6 @@ document.getElementById(
     "buaCost"
 ).innerHTML =
 "₹ " + buaCost;
-
-    document.getElementById(
-    "welcomeUser"
-).innerHTML =
-"👋 Welcome<br>" +
-villa.owner;
 
     document.getElementById(
         "loginDiv"
@@ -2029,18 +1875,13 @@ function showPayments(){
     ).innerHTML = html;
 
 }
-document.addEventListener("input", function(e){
 
-    if(e.target.classList.contains("expense")){
-        calculateExpenses();
-    }
-
-});
 </script>
 
 </body>
 
 </html>
+
 
 
 
