@@ -276,30 +276,59 @@ th,td{
 
     <h2>Admin Dashboard</h2>
 
-    <label>Total UDS Villa Expense</label>
+ <div style="display:flex;gap:20px;align-items:flex-start;">
 
-    <input
-        type="number"
-        id="totalBaseUdsInput"
-        value="26000">
+    <!-- Expense Summary -->
+    <div style="width:350px;">
 
-    <label>Total Common Expense</label>
+        <h3>Expense Summary</h3>
 
-    <input
-        type="number"
-        id="totalBaseInput"
-        value="138534">
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+            </tr>
 
-        <label>Total BUA Expense</label>
+            <tr>
+                <td>Total UDS Villa Expense</td>
+                <td>
+                    <input type="number"
+                           id="totalBaseUdsInput"
+                           readonly
+                           style="width:100px;">
+                </td>
+            </tr>
 
-<input
-    type="number"
-    id="totalBuaInput"
-    readonly>
+            <tr>
+                <td>Total Common Expense</td>
+                <td>
+                    <input type="number"
+                           id="totalBaseInput"
+                           readonly
+                           style="width:100px;">
+                </td>
+            </tr>
 
-    <button onclick="saveAdminValues()">
-        Save Settings
-    </button>
+            <tr>
+                <td><b>Total BUA Expense</b></td>
+                <td>
+                    <input type="number"
+                           id="totalBuaInput"
+                           readonly
+                           style="width:100px;font-weight:bold;">
+                </td>
+            </tr>
+       </table>
+</div>
+
+</div>
+    </div>
+
+    <!-- Expense Master Starts Here -->
+    <div style="flex:1;">
+        <h3>Expense Master</h3>
+
+        <table id="expenseTable">
 
 <h3>Expense Master</h3>
 
