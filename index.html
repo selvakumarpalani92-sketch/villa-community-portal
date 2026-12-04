@@ -300,7 +300,94 @@ th,td{
     <button onclick="saveAdminValues()">
         Save Settings
     </button>
+<label>Total BUA Expense</label>
 
+<input
+    type="number"
+    id="totalBuaInput"
+    readonly>
+
+<br><br>
+
+<h3>Expense Master</h3>
+
+<table id="expenseTable">
+    <tr>
+        <th>Expense Category</th>
+        <th>Monthly Cost</th>
+    </tr>
+
+    <tr>
+        <td>Security - 1</td>
+        <td><input type="number" class="expense common" value="15000"></td>
+    </tr>
+
+    <tr>
+        <td>Security - 2</td>
+        <td><input type="number" class="expense common" value="15000"></td>
+    </tr>
+
+    <tr>
+        <td>Housekeeping - 1</td>
+        <td><input type="number" class="expense housekeeping" value="13000"></td>
+    </tr>
+
+    <tr>
+        <td>Housekeeping - 2</td>
+        <td><input type="number" class="expense housekeeping" value="13000"></td>
+    </tr>
+
+    <tr>
+        <td>Housekeeping - 3</td>
+        <td><input type="number" class="expense housekeeping" value="13000"></td>
+    </tr>
+
+    <tr>
+        <td>Gardener</td>
+        <td><input type="number" class="expense common" value="15000"></td>
+    </tr>
+
+    <tr>
+        <td>STP Operator</td>
+        <td><input type="number" class="expense common" value="15000"></td>
+    </tr>
+
+    <tr>
+        <td>Manager</td>
+        <td><input type="number" class="expense common" value="22000"></td>
+    </tr>
+
+    <tr>
+        <td>Clubhouse EB</td>
+        <td><input type="number" class="expense common" value="14697"></td>
+    </tr>
+
+    <tr>
+        <td>Street Light EB</td>
+        <td><input type="number" class="expense common" value="3169"></td>
+    </tr>
+
+    <tr>
+        <td>Airtel WiFi</td>
+        <td><input type="number" class="expense common" value="1200"></td>
+    </tr>
+
+    <tr>
+        <td>Waste Management</td>
+        <td><input type="number" class="expense common" value="8000"></td>
+    </tr>
+
+    <tr>
+        <td>Cleaning Materials</td>
+        <td><input type="number" class="expense common" value="4000"></td>
+    </tr>
+</table>
+
+<br>
+
+<button onclick="saveAdminValues()">
+    Save Settings
+</button>
     <button
     onclick="adminLogout()"
     class="topRightLogout">
@@ -734,10 +821,7 @@ function adminLogin(){
 
        loadVillaOwners();
 
-document.getElementById(
-    "totalBuaInput"
-).value =
-TOTAL_BASE_UDS + TOTAL_BASE;
+calculateExpenses();
 
     }
     else{
@@ -1028,6 +1112,29 @@ function saveMobile(villaNo){
         "Mobile Saved Successfully"
     );
 
+}
+    function calculateExpenses(){
+
+    let udsTotal = 0;
+    let commonTotal = 0;
+
+    document.querySelectorAll(".housekeeping").forEach(item => {
+        udsTotal += Number(item.value) || 0;
+    });
+
+    document.querySelectorAll(".common").forEach(item => {
+        commonTotal += Number(item.value) || 0;
+    });
+
+    document.getElementById("totalBaseUdsInput").value = udsTotal;
+
+    document.getElementById("totalBaseInput").value = commonTotal;
+
+    document.getElementById("totalBuaInput").value =
+        udsTotal + commonTotal;
+
+    TOTAL_BASE_UDS = udsTotal;
+    TOTAL_BASE = commonTotal;
 }
 
 function saveAdminValues(){
@@ -1901,7 +2008,13 @@ function showPayments(){
     ).innerHTML = html;
 
 }
+document.addEventListener("input", function(e){
 
+    if(e.target.classList.contains("expense")){
+        calculateExpenses();
+    }
+
+});
 </script>
 
 </body>
