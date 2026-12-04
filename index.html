@@ -278,29 +278,70 @@ th,td{
 
     <h2>Admin Dashboard</h2>
 
-    <label>Total UDS Villa Expense</label>
+<div style="display:flex;gap:20px;align-items:flex-start;">
 
-    <input
-        type="number"
-        id="totalBaseUdsInput"
-        value="26000"
-         style="width:120px;">
+    <!-- Expense Master Table -->
+    <div style="width:70%;">
 
-    <label>Total Common Expense</label>
+        <h3>Expense Master</h3>
 
-    <input
-        type="number"
-        id="totalBaseInput"
-        value="138534"
-         style="width:120px;">
+        <table id="expenseTable">
+            <!-- Put all expense rows here -->
+        </table>
 
-        <label>Total BUA Expense</label>
+    </div>
 
-<input
-    type="number"
-    id="totalBuaInput"
-    readonly
-     style="width:120px;">
+    <!-- Summary Table -->
+    <div style="width:30%;">
+
+        <h3>Expense Summary</h3>
+
+        <table style="width:100%;">
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+            </tr>
+
+            <tr>
+                <td>Total UDS Expense</td>
+                <td>
+                    <input type="number"
+                           id="totalBaseUdsInput"
+                           readonly
+                           style="width:90px;">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Total Common Expense</td>
+                <td>
+                    <input type="number"
+                           id="totalBaseInput"
+                           readonly
+                           style="width:90px;">
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Total BUA Expense</b></td>
+                <td>
+                    <input type="number"
+                           id="totalBuaInput"
+                           readonly
+                           style="width:90px;font-weight:bold;">
+                </td>
+            </tr>
+        </table>
+
+        <br>
+
+        <button onclick="saveAdminValues()">
+            Save Settings
+        </button>
+
+    </div>
+
+</div>
 
     <button onclick="saveAdminValues()">
         Save Settings
@@ -1015,7 +1056,26 @@ function saveMobile(villaNo){
     );
 
 }
+function calculateExpenses(){
 
+    let udsTotal = 0;
+    let commonTotal = 0;
+
+    document.querySelectorAll(".housekeeping").forEach(x => {
+        udsTotal += Number(x.value) || 0;
+    });
+
+    document.querySelectorAll(".common").forEach(x => {
+        commonTotal += Number(x.value) || 0;
+    });
+
+    document.getElementById("totalBaseUdsInput").value = udsTotal;
+
+    document.getElementById("totalBaseInput").value = commonTotal;
+
+    document.getElementById("totalBuaInput").value =
+        udsTotal + commonTotal;
+}
 function saveAdminValues(){
 
     TOTAL_BASE_UDS = Number(
@@ -1881,6 +1941,13 @@ function showPayments(){
     ).innerHTML = html;
 
 }
+    document.addEventListener("input", function(e){
+
+    if(e.target.classList.contains("expense")){
+        calculateExpenses();
+    }
+
+});
 
 </script>
 
