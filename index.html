@@ -281,60 +281,12 @@ th,td{
 <div style="display:flex;gap:20px;align-items:flex-start;">
 
     <!-- Expense Master Table -->
-    <div style="width:70%;">
+ <div style="width:70%;">
 
-        <h3>Expense Master</h3>
-
-        <table id="expenseTable">
-            <!-- Put all expense rows here -->
-        </table>
-
-    </div>
-
-    <!-- Summary Table -->
-    <div style="width:30%;">
-
-        <h3>Expense Summary</h3>
-
-        <table style="width:100%;">
-            <tr>
-                <th>Type</th>
-                <th>Amount</th>
-            </tr>
-
-            <tr>
-                <td>Total UDS Expense</td>
-                <td>
-                    <input type="number"
-                           id="totalBaseUdsInput"
-                           readonly
-                           style="width:90px;">
-                </td>
-            </tr>
-
-            <tr>
-                <td>Total Common Expense</td>
-                <td>
-                    <input type="number"
-                           id="totalBaseInput"
-                           readonly
-                           style="width:90px;">
-                </td>
-            </tr>
-
-            <tr>
-                <td><b>Total BUA Expense</b></td>
-                <td>
-                    <input type="number"
-                           id="totalBuaInput"
-                           readonly
-                           style="width:90px;font-weight:bold;">
-                </td>
-            </tr>
-        </table>
-        <h3>Expense Master</h3>
+<h3>Expense Master</h3>
 
 <table id="expenseTable">
+
     <tr>
         <th>Expense Category</th>
         <th>Monthly Cost (₹)</th>
@@ -386,7 +338,7 @@ th,td{
     </tr>
 
     <tr>
-        <td>Street Light EB - Ratan Tata Street</td>
+        <td>Street Light EB</td>
         <td><input type="number" class="expense common" value="3169"></td>
     </tr>
 
@@ -396,7 +348,7 @@ th,td{
     </tr>
 
     <tr>
-        <td>Waste Management - Garbage Collection</td>
+        <td>Waste Management</td>
         <td><input type="number" class="expense common" value="8000"></td>
     </tr>
 
@@ -424,7 +376,53 @@ th,td{
         <td>Total Monthly Cost</td>
         <td id="totalMonthlyCost">152066</td>
     </tr>
+
 </table>
+
+</div>
+
+    <!-- Summary Table -->
+    <div style="width:30%;">
+
+        <h3>Expense Summary</h3>
+
+        <table style="width:100%;">
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+            </tr>
+
+            <tr>
+                <td>Total UDS Expense</td>
+                <td>
+                    <input type="number"
+                           id="totalBaseUdsInput"
+                           readonly
+                           style="width:90px;">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Total Common Expense</td>
+                <td>
+                    <input type="number"
+                           id="totalBaseInput"
+                           readonly
+                           style="width:90px;">
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Total BUA Expense</b></td>
+                <td>
+                    <input type="number"
+                           id="totalBuaInput"
+                           readonly
+                           style="width:90px;font-weight:bold;">
+                </td>
+            </tr>
+        </table>
+      
         
 
         <br>
@@ -1155,22 +1153,25 @@ function calculateExpenses(){
     let udsTotal = 0;
     let commonTotal = 0;
 
-    document.querySelectorAll(".housekeeping").forEach(x => {
-        udsTotal += Number(x.value) || 0;
+    document.querySelectorAll(".housekeeping").forEach(item => {
+        udsTotal += Number(item.value) || 0;
     });
 
-    document.querySelectorAll(".common").forEach(x => {
-        commonTotal += Number(x.value) || 0;
+    document.querySelectorAll(".common").forEach(item => {
+        commonTotal += Number(item.value) || 0;
     });
+
+    let buaTotal = udsTotal + commonTotal;
 
     document.getElementById("totalBaseUdsInput").value = udsTotal;
 
     document.getElementById("totalBaseInput").value = commonTotal;
 
-    document.getElementById("totalBuaInput").value =
-        udsTotal + commonTotal;
-}
-function saveAdminValues(){
+    document.getElementById("totalBuaInput").value = buaTotal;
+
+    document.getElementById("totalMonthlyCost").innerHTML =
+        buaTotal.toLocaleString();
+}function saveAdminValues(){
 
     TOTAL_BASE_UDS = Number(
         document.getElementById(
@@ -1184,10 +1185,7 @@ function saveAdminValues(){
         ).value
     );
 
-    document.getElementById(
-        "totalBuaInput"
-    ).value =
-    TOTAL_BASE_UDS + TOTAL_BASE;
+  calculateExpenses();
 
     localStorage.setItem(
         "TOTAL_BASE_UDS",
