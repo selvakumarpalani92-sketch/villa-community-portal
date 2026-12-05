@@ -319,6 +319,18 @@ value="113066">
 <br><br>
 
 <div id="paymentResults"></div>
+    <h3>Monthly Expense Details</h3>
+
+<table>
+<thead>
+<tr>
+<th>Expense Category</th>
+<th>Frequency</th>
+<th>Monthly Cost</th>
+</tr>
+</thead>
+<tbody id="expenseTable"></tbody>
+</table>
 <h3>Voting Control</h3>
 
 <label>Voting End Date & Time</label>
@@ -716,7 +728,8 @@ function adminLogin(){
             "adminDashboard"
         ).style.display = "block";
 
-       loadVillaOwners();
+     loadVillaOwners();
+loadExpenseTable();
 
 document.getElementById(
     "totalBuaInput"
@@ -882,6 +895,53 @@ if(savedData){
         villaData,
         JSON.parse(savedData)
     );
+
+}
+    const expenses = [
+
+{category:"Security - 1",freq:"Monthly",cost:15000},
+{category:"Security - 2",freq:"Monthly",cost:15000},
+
+{category:"Housekeeping - 1",freq:"Monthly",cost:13000},
+{category:"Housekeeping - 2",freq:"Monthly",cost:13000},
+{category:"Housekeeping - 3",freq:"Monthly",cost:13000},
+
+{category:"Gardener",freq:"Monthly",cost:15000},
+{category:"STP Operator",freq:"Monthly",cost:15000},
+{category:"Manager",freq:"Monthly",cost:22000},
+
+{category:"Clubhouse EB",freq:"Bi-monthly",cost:14697},
+{category:"Street Light EB",freq:"Bi-monthly",cost:3169},
+
+{category:"Airtel Wi-Fi",freq:"Monthly",cost:1200},
+{category:"Waste Management",freq:"Monthly",cost:8000},
+{category:"Cleaning Materials",freq:"Monthly",cost:4000},
+
+{category:"Maintenance & Repairs",freq:"As Required",cost:"Not Estimated"},
+{category:"Insurance",freq:"NA",cost:0},
+{category:"Administrative Costs",freq:"NA",cost:0},
+{category:"Festivals & Events",freq:"NA",cost:0}
+
+];
+    function loadExpenseTable(){
+
+let html="";
+
+expenses.forEach(exp=>{
+
+html += `
+<tr>
+<td>${exp.category}</td>
+<td>${exp.freq}</td>
+<td>${exp.cost}</td>
+</tr>
+`;
+
+});
+
+document.getElementById(
+"expenseTable"
+).innerHTML = html;
 
 }
 function loadVillaOwners(){
