@@ -277,17 +277,17 @@ th,td{
 
     <label>Total UDS Villa Expense</label>
 
-<input
-type="number"
-id="totalBaseUdsInput"
-value="39000">
+    <input
+        type="number"
+        id="totalBaseUdsInput"
+        value="26000">
 
     <label>Total Common Expense</label>
 
-   <input
-type="number"
-id="totalBaseInput"
-value="113066">
+    <input
+        type="number"
+        id="totalBaseInput"
+        value="138534">
 
         <label>Total BUA Expense</label>
 
@@ -319,18 +319,6 @@ value="113066">
 <br><br>
 
 <div id="paymentResults"></div>
-    <h3>Monthly Expense Details</h3>
-
-<table>
-<thead>
-<tr>
-<th>Expense Category</th>
-<th>Frequency</th>
-<th>Monthly Cost</th>
-</tr>
-</thead>
-<tbody id="expenseTable"></tbody>
-</table>
 <h3>Voting Control</h3>
 
 <label>Voting End Date & Time</label>
@@ -728,8 +716,7 @@ function adminLogin(){
             "adminDashboard"
         ).style.display = "block";
 
-     loadVillaOwners();
-loadExpenseTable();
+       loadVillaOwners();
 
 document.getElementById(
     "totalBuaInput"
@@ -792,41 +779,25 @@ function logout(){
 }
 /* GLOBAL VALUES */
 
-const expenses = [
-
-{name:"Security - 1", freq:"Monthly", amount:15000, type:"CE"},
-{name:"Security - 2", freq:"Monthly", amount:15000, type:"CE"},
-
-{name:"Housekeeping - 1", freq:"Monthly", amount:13000, type:"UDS"},
-{name:"Housekeeping - 2", freq:"Monthly", amount:13000, type:"UDS"},
-{name:"Housekeeping - 3", freq:"Monthly", amount:13000, type:"UDS"},
-
-{name:"Gardener", freq:"Monthly", amount:15000, type:"CE"},
-{name:"STP Operator", freq:"Monthly", amount:15000, type:"CE"},
-{name:"Manager", freq:"Monthly", amount:22000, type:"CE"},
-
-{name:"Clubhouse EB", freq:"Bi-monthly", amount:14697, type:"CE"},
-{name:"Street Light EB", freq:"Bi-monthly", amount:3169, type:"CE"},
-
-{name:"Airtel Wi-Fi", freq:"Monthly", amount:1200, type:"CE"},
-{name:"Waste Management", freq:"Monthly", amount:8000, type:"CE"},
-{name:"Cleaning Materials", freq:"Monthly", amount:4000, type:"CE"},
-
-{name:"Maintenance & Repairs", freq:"As Required", amount:"Not Estimated", type:"NA"},
-{name:"Insurance", freq:"NA", amount:0, type:"NA"},
-{name:"Administrative Costs", freq:"NA", amount:0, type:"NA"},
-{name:"Festivals & Events", freq:"NA", amount:0, type:"NA"}
-
-];
-    const TOTAL_VILLAS = 32;
+const TOTAL_VILLAS = 32;
 
 const AGGREGATE_UDS = 13071;
 
 const TOTAL_SALEABLE_AREA = 55220;
 
-// Housekeeping + Waste + Cleaning
-let TOTAL_BASE_UDS = 39000;
-let TOTAL_BASE = 113066;
+let TOTAL_BASE_UDS =
+Number(
+    localStorage.getItem(
+        "TOTAL_BASE_UDS"
+    )
+) || 26000;
+
+let TOTAL_BASE =
+Number(
+    localStorage.getItem(
+        "TOTAL_BASE"
+    )
+) || 138534;
 
 /* VILLA DATA */
 
@@ -909,30 +880,6 @@ if(savedData){
     );
 
 }
-  
-   function loadExpenseTable(){
-
-let html="";
-
-expenses.forEach(exp=>{
-
-html += `
-<tr>
-<td>${exp.name}</td>
-<td>${exp.freq}</td>
-<td>${exp.amount}</td>
-</tr>
-`;
-
-});
-
-document.getElementById(
-"expenseTable"
-).innerHTML = html;
-
-}
-    }
-    
 function loadVillaOwners(){
 
     let html = "";
@@ -1077,18 +1024,10 @@ function saveAdminValues(){
         ).value
     );
 
-   document.getElementById(
-"totalBaseUdsInput"
-).value = TOTAL_BASE_UDS;
-
-document.getElementById(
-"totalBaseInput"
-).value = TOTAL_BASE;
-
-document.getElementById(
-"totalBuaInput"
-).value =
-TOTAL_BASE_UDS + TOTAL_BASE;
+    document.getElementById(
+        "totalBuaInput"
+    ).value =
+    TOTAL_BASE_UDS + TOTAL_BASE;
 
     localStorage.setItem(
         "TOTAL_BASE_UDS",
@@ -1942,7 +1881,6 @@ function showPayments(){
 </body>
 
 </html>
-
 
 
 
