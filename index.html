@@ -799,22 +799,13 @@ const AGGREGATE_UDS = 13071;
 const TOTAL_SALEABLE_AREA = 55220;
 
 // Housekeeping + Waste + Cleaning
-let TOTAL_BASE_UDS =
-Number(
-    localStorage.getItem(
-        "TOTAL_BASE_UDS"
-    )
-) || 39000;
+let TOTAL_BASE_UDS = expenses
+.filter(x => x.type === "UDS")
+.reduce((sum,x)=>sum+x.amount,0);
 
-// Security + Gardener + STP + Manager +
-// Clubhouse EB + Street Light +
-// Airtel WiFi
-let TOTAL_BASE =
-Number(
-    localStorage.getItem(
-        "TOTAL_BASE"
-    )
-) || 113066;
+let TOTAL_BASE = expenses
+.filter(x => x.type === "CE")
+.reduce((sum,x)=>sum+x.amount,0);
 
 /* VILLA DATA */
 
@@ -944,6 +935,27 @@ document.getElementById(
 ).innerHTML = html;
 
 }
+    const expenses = [
+
+{name:"Security - 1", amount:15000, type:"CE"},
+{name:"Security - 2", amount:15000, type:"CE"},
+
+{name:"Housekeeping - 1", amount:13000, type:"UDS"},
+{name:"Housekeeping - 2", amount:13000, type:"UDS"},
+{name:"Housekeeping - 3", amount:13000, type:"UDS"},
+
+{name:"Gardener", amount:15000, type:"CE"},
+{name:"STP Operator", amount:15000, type:"CE"},
+{name:"Manager", amount:22000, type:"CE"},
+
+{name:"Clubhouse EB", amount:14697, type:"CE"},
+{name:"Street Light EB", amount:3169, type:"CE"},
+
+{name:"Airtel Wi-Fi", amount:1200, type:"CE"},
+{name:"Waste Management", amount:8000, type:"CE"},
+{name:"Cleaning Materials", amount:4000, type:"CE"}
+
+];
 function loadVillaOwners(){
 
     let html = "";
@@ -1088,10 +1100,18 @@ function saveAdminValues(){
         ).value
     );
 
-    document.getElementById(
-        "totalBuaInput"
-    ).value =
-    TOTAL_BASE_UDS + TOTAL_BASE;
+   document.getElementById(
+"totalBaseUdsInput"
+).value = TOTAL_BASE_UDS;
+
+document.getElementById(
+"totalBaseInput"
+).value = TOTAL_BASE;
+
+document.getElementById(
+"totalBuaInput"
+).value =
+TOTAL_BASE_UDS + TOTAL_BASE;
 
     localStorage.setItem(
         "TOTAL_BASE_UDS",
