@@ -792,20 +792,41 @@ function logout(){
 }
 /* GLOBAL VALUES */
 
-const TOTAL_VILLAS = 32;
+const expenses = [
+
+{name:"Security - 1", freq:"Monthly", amount:15000, type:"CE"},
+{name:"Security - 2", freq:"Monthly", amount:15000, type:"CE"},
+
+{name:"Housekeeping - 1", freq:"Monthly", amount:13000, type:"UDS"},
+{name:"Housekeeping - 2", freq:"Monthly", amount:13000, type:"UDS"},
+{name:"Housekeeping - 3", freq:"Monthly", amount:13000, type:"UDS"},
+
+{name:"Gardener", freq:"Monthly", amount:15000, type:"CE"},
+{name:"STP Operator", freq:"Monthly", amount:15000, type:"CE"},
+{name:"Manager", freq:"Monthly", amount:22000, type:"CE"},
+
+{name:"Clubhouse EB", freq:"Bi-monthly", amount:14697, type:"CE"},
+{name:"Street Light EB", freq:"Bi-monthly", amount:3169, type:"CE"},
+
+{name:"Airtel Wi-Fi", freq:"Monthly", amount:1200, type:"CE"},
+{name:"Waste Management", freq:"Monthly", amount:8000, type:"CE"},
+{name:"Cleaning Materials", freq:"Monthly", amount:4000, type:"CE"},
+
+{name:"Maintenance & Repairs", freq:"As Required", amount:"Not Estimated", type:"NA"},
+{name:"Insurance", freq:"NA", amount:0, type:"NA"},
+{name:"Administrative Costs", freq:"NA", amount:0, type:"NA"},
+{name:"Festivals & Events", freq:"NA", amount:0, type:"NA"}
+
+];
+    const TOTAL_VILLAS = 32;
 
 const AGGREGATE_UDS = 13071;
 
 const TOTAL_SALEABLE_AREA = 55220;
 
 // Housekeeping + Waste + Cleaning
-let TOTAL_BASE_UDS = expenses
-.filter(x => x.type === "UDS")
-.reduce((sum,x)=>sum+x.amount,0);
-
-let TOTAL_BASE = expenses
-.filter(x => x.type === "CE")
-.reduce((sum,x)=>sum+x.amount,0);
+let TOTAL_BASE_UDS = 39000;
+let TOTAL_BASE = 113066;
 
 /* VILLA DATA */
 
@@ -888,33 +909,8 @@ if(savedData){
     );
 
 }
-    const expenses = [
-
-{category:"Security - 1",freq:"Monthly",cost:15000},
-{category:"Security - 2",freq:"Monthly",cost:15000},
-
-{category:"Housekeeping - 1",freq:"Monthly",cost:13000},
-{category:"Housekeeping - 2",freq:"Monthly",cost:13000},
-{category:"Housekeeping - 3",freq:"Monthly",cost:13000},
-
-{category:"Gardener",freq:"Monthly",cost:15000},
-{category:"STP Operator",freq:"Monthly",cost:15000},
-{category:"Manager",freq:"Monthly",cost:22000},
-
-{category:"Clubhouse EB",freq:"Bi-monthly",cost:14697},
-{category:"Street Light EB",freq:"Bi-monthly",cost:3169},
-
-{category:"Airtel Wi-Fi",freq:"Monthly",cost:1200},
-{category:"Waste Management",freq:"Monthly",cost:8000},
-{category:"Cleaning Materials",freq:"Monthly",cost:4000},
-
-{category:"Maintenance & Repairs",freq:"As Required",cost:"Not Estimated"},
-{category:"Insurance",freq:"NA",cost:0},
-{category:"Administrative Costs",freq:"NA",cost:0},
-{category:"Festivals & Events",freq:"NA",cost:0}
-
-];
-    function loadExpenseTable(){
+  
+   function loadExpenseTable(){
 
 let html="";
 
@@ -922,9 +918,9 @@ expenses.forEach(exp=>{
 
 html += `
 <tr>
-<td>${exp.category}</td>
+<td>${exp.name}</td>
 <td>${exp.freq}</td>
-<td>${exp.cost}</td>
+<td>${exp.amount}</td>
 </tr>
 `;
 
@@ -935,27 +931,8 @@ document.getElementById(
 ).innerHTML = html;
 
 }
-    const expenses = [
-
-{name:"Security - 1", amount:15000, type:"CE"},
-{name:"Security - 2", amount:15000, type:"CE"},
-
-{name:"Housekeeping - 1", amount:13000, type:"UDS"},
-{name:"Housekeeping - 2", amount:13000, type:"UDS"},
-{name:"Housekeeping - 3", amount:13000, type:"UDS"},
-
-{name:"Gardener", amount:15000, type:"CE"},
-{name:"STP Operator", amount:15000, type:"CE"},
-{name:"Manager", amount:22000, type:"CE"},
-
-{name:"Clubhouse EB", amount:14697, type:"CE"},
-{name:"Street Light EB", amount:3169, type:"CE"},
-
-{name:"Airtel Wi-Fi", amount:1200, type:"CE"},
-{name:"Waste Management", amount:8000, type:"CE"},
-{name:"Cleaning Materials", amount:4000, type:"CE"}
-
-];
+    }
+    
 function loadVillaOwners(){
 
     let html = "";
