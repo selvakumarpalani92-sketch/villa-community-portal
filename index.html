@@ -277,17 +277,17 @@ th,td{
 
     <label>Total UDS Villa Expense</label>
 
-    <input
-        type="number"
-        id="totalBaseUdsInput"
-        value="26000">
+<input
+type="number"
+id="totalBaseUdsInput"
+value="39000">
 
     <label>Total Common Expense</label>
 
-    <input
-        type="number"
-        id="totalBaseInput"
-        value="138534">
+   <input
+type="number"
+id="totalBaseInput"
+value="113066">
 
         <label>Total BUA Expense</label>
 
@@ -785,19 +785,23 @@ const AGGREGATE_UDS = 13071;
 
 const TOTAL_SALEABLE_AREA = 55220;
 
+// Housekeeping + Waste + Cleaning
 let TOTAL_BASE_UDS =
 Number(
     localStorage.getItem(
         "TOTAL_BASE_UDS"
     )
-) || 26000;
+) || 39000;
 
+// Security + Gardener + STP + Manager +
+// Clubhouse EB + Street Light +
+// Airtel WiFi
 let TOTAL_BASE =
 Number(
     localStorage.getItem(
         "TOTAL_BASE"
     )
-) || 138534;
+) || 113066;
 
 /* VILLA DATA */
 
